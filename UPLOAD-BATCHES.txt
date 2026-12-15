@@ -1,0 +1,51 @@
+GitHub's web uploader takes up to 100 files per commit. This project fits in one batch:
+upload every file in this folder (including UPLOAD-BATCHES.txt), commit, then import the repository on Vercel.
+Upload page: https://github.com/jtx-beep/portfolio/upload/main
+
+Hidden files: .gitignore starts with a dot, so Finder hides it. In the file picker press Cmd+Shift+. to show it.
+It's optional; the site builds without it.
+
+
+=== Batch 1 ===
+.gitignore
+README.md
+UPLOAD-BATCHES.txt
+next.config.ts
+package-lock.json
+package.json
+public__og.png
+public__work__design-flow__home-desktop.webp
+public__work__design-flow__home-mobile.webp
+public__work__design-flow__home-tablet.webp
+public__work__design-flow__portfolio-desktop.webp
+public__work__design-flow__process-mobile.webp
+public__work__design-flow__project-desktop.webp
+public__work__design-flow__project-mobile.webp
+public__work__lustre-and-lace__about-desktop.webp
+public__work__lustre-and-lace__contact-desktop.webp
+public__work__lustre-and-lace__faq-mobile.webp
+public__work__lustre-and-lace__home-desktop.webp
+public__work__lustre-and-lace__home-mobile.webp
+public__work__lustre-and-lace__home-tablet.webp
+public__work__lustre-and-lace__track-mobile.webp
+public__work__the-table__home-desktop.webp
+public__work__the-table__home-mobile.webp
+public__work__the-table__home-tablet.webp
+public__work__the-table__menu-desktop.webp
+public__work__the-table__menu-mobile.webp
+public__work__the-table__reservations-desktop.webp
+public__work__the-table__reservations-mobile.webp
+restore-folders.mjs
+src__app__credits__page.tsx
+src__app__globals.css
+src__app__icon.svg
+src__app__layout.tsx
+src__app__not-found.tsx
+src__app__page.tsx
+src__app__work__[slug]__page.tsx
+src__components__Shot.tsx
+src__components__chrome.tsx
+src__components__icons.tsx
+src__data__projects.ts
+src__data__site.ts
+tsconfig.json

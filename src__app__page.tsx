@@ -24,7 +24,7 @@ function ProjectBand({ project, index }: { project: Project; index: number }) {
   return (
     <article className="band" style={style} id={project.slug} aria-labelledby={`${project.slug}-title`}>
       <div className="wrap band-grid">
-        <div className="band-text">
+        <div className="band-text" data-reveal="left">
           <h3 id={`${project.slug}-title`} className="band-title">{project.name}</h3>
           <p className="band-kind">{project.kind}</p>
           <p className="band-summary">{project.summary}</p>
@@ -40,7 +40,7 @@ function ProjectBand({ project, index }: { project: Project; index: number }) {
             )}
           </div>
         </div>
-        <Link href={`/work/${project.slug}`} className="band-visual" aria-label={`${project.name} case study`} tabIndex={-1}>
+        <Link href={`/work/${project.slug}`} className="band-visual" data-reveal="right" aria-label={`${project.name} case study`} tabIndex={-1}>
           <DeviceShot shot={project.cover} sizes="(min-width: 1100px) 720px, 92vw" priority={index === 0} />
           <div className="band-phone">
             <DeviceShot shot={project.coverMobile} sizes="(min-width: 1100px) 200px, 30vw" />
@@ -57,7 +57,7 @@ export default function Home() {
       <Header />
       <main id="main">
         <section className="hero wrap" aria-labelledby="hero-name">
-          <p className="hero-role">{site.role}, based in {site.location}</p>
+          <p className="hero-role">{site.role}</p>
           <h1 id="hero-name" className="hero-name">
             {site.nameLines.map((line) => <span key={line}>{line}</span>)}
           </h1>
@@ -74,11 +74,11 @@ export default function Home() {
 
         <section id="work" className="work" aria-labelledby="work-title">
           <div className="wrap work-head">
-            <h2 id="work-title" className="section-title">Selected work</h2>
-            <p className="work-note">
+            <h2 id="work-title" className="section-title" data-reveal>Selected work</h2>
+            <p className="work-note" data-reveal style={{ "--d": "100ms" } as React.CSSProperties}>
               Concept builds for invented Lagos businesses, made to show what I&apos;d build for yours. The brands are made up; the websites are real and every feature works.
             </p>
-            <ol className="work-index">
+            <ol className="work-index" data-reveal style={{ "--d": "200ms" } as React.CSSProperties}>
               {projects.map((p) => (
                 <li key={p.slug}><a href={`#${p.slug}`}>{p.name}</a></li>
               ))}
@@ -88,10 +88,10 @@ export default function Home() {
         </section>
 
         <section className="wrap split" aria-labelledby="services-title">
-          <h2 id="services-title" className="section-title">What I build</h2>
+          <h2 id="services-title" className="section-title" data-reveal>What I build</h2>
           <dl className="services">
-            {services.map((s) => (
-              <div key={s.title} className="service">
+            {services.map((s, i) => (
+              <div key={s.title} className="service" data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
                 <dt>{s.title}</dt>
                 <dd>{s.text}</dd>
               </div>
@@ -100,10 +100,10 @@ export default function Home() {
         </section>
 
         <section className="wrap split" aria-labelledby="process-title">
-          <h2 id="process-title" className="section-title">How a project runs</h2>
+          <h2 id="process-title" className="section-title" data-reveal>How a project runs</h2>
           <ol className="steps">
             {steps.map((s, i) => (
-              <li key={s.title} className="step">
+              <li key={s.title} className="step" data-reveal style={{ "--d": `${i * 110}ms` } as React.CSSProperties}>
                 <span className="step-num" aria-hidden="true">{i + 1}</span>
                 <div>
                   <h3 className="step-title">{s.title}</h3>
@@ -115,8 +115,8 @@ export default function Home() {
         </section>
 
         <section id="about" className="wrap split" aria-labelledby="about-title">
-          <h2 id="about-title" className="section-title">About me</h2>
-          <div className="about">
+          <h2 id="about-title" className="section-title" data-reveal>About me</h2>
+          <div className="about" data-reveal>
             {site.about.map((p) => <p key={p}>{p}</p>)}
             <dl className="about-facts">
               <div><dt>Based in</dt><dd>{site.location}</dd></div>
@@ -128,9 +128,9 @@ export default function Home() {
 
         <section id="contact" className="contact" aria-labelledby="contact-title">
           <div className="wrap contact-inner">
-            <h2 id="contact-title" className="contact-title">Tell me about your business.</h2>
-            <p className="contact-lead">WhatsApp is the quickest way to reach me. Say what you do and what you&apos;d like the website to do, and I&apos;ll come back with ideas and a quote.</p>
-            <ul className="contact-list">
+            <h2 id="contact-title" className="contact-title" data-reveal>Tell me about your business.</h2>
+            <p className="contact-lead" data-reveal style={{ "--d": "100ms" } as React.CSSProperties}>WhatsApp is the quickest way to reach me. Say what you do and what you&apos;d like the website to do, and I&apos;ll come back with ideas and a quote.</p>
+            <ul className="contact-list" data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
               <li>
                 <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="contact-row">
                   <WhatsAppIcon size={26} />

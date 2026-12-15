@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anybody, Hanken_Grotesk } from "next/font/google";
 import { site } from "@/data/site";
+import { RevealObserver } from "@/components/Reveal";
 import "./globals.css";
 
 const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display", display: "swap" });
@@ -25,10 +26,15 @@ export const viewport: Viewport = { themeColor: "#eef0ea" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Lets the CSS hide scroll-in content only when JavaScript can reveal it. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {children}
+        <RevealObserver />
       </body>
     </html>
   );
